@@ -1,0 +1,40 @@
+schema_version: 1
+status: draft
+hardware:
+  model: null
+  architecture: null
+operating_system:
+  name: null
+  version: null
+runtime:
+  python: null
+  node: null
+  package_manager: null
+application:
+  framework: null
+  build_tool: null
+dependencies:
+  system_packages: []
+  manifests: []
+development:
+  os: null
+  mode: null
+production:
+  os: null
+  service_manager: null
+  display_mode: null
+interfaces:
+  network: []
+  hardware: []
+configuration:
+  environment_variables: []
+  files: []
+constraints: []
+verification_levels:
+  static_checks: not_run
+  automated_tests: not_run
+  development_mock: not_run
+  target_device: not_run
+  peripherals: not_run
+  production: not_run
+assumptions: []

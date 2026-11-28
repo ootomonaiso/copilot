@@ -1,0 +1,40 @@
+/* デザイントークン雛形: プリミティブ → セマンティック → コンポーネントの3層 */
+
+:root {
+  /* 1. プリミティブ */
+  --blue-500: #3b82f6;
+  --gray-50: #f9fafb;
+  --gray-900: #111827;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-md: 0.5rem;
+
+  /* 2. セマンティック */
+  --color-bg: var(--gray-50);
+  --color-text: var(--gray-900);
+  --color-action: var(--blue-500);
+  --spacing-sm: var(--space-2);
+  --spacing-md: var(--space-4);
+  --spacing-lg: var(--space-8);
+
+  /* 3. コンポーネント */
+  --btn-bg: var(--color-action);
+  --btn-padding-inline: var(--spacing-md);
+  --btn-padding-block: var(--spacing-sm);
+  --btn-radius: var(--radius-md);
+}
+
+[data-theme="dark"] {
+  --color-bg: var(--gray-900);
+  --color-text: var(--gray-50);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: var(--gray-900);
+    --color-text: var(--gray-50);
+  }
+}
