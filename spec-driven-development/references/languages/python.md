@@ -49,6 +49,7 @@ tests/
 - `logging.getLogger(__name__)` を使い、handler設定はエントリーポイントだけに置く。
 - event名、correlation_id、operation、resultを構造化して記録する。
 - 秘密値、カードID、認証ヘッダー、個人情報をログへ出さない。
+- systemd配下では標準出力・標準エラーをjournalへ集約する構成を優先する。無限ループの測定値を毎回INFOで出さず、状態変化、閾値超過、通信異常、復旧を記録する。再起動回数や最後の正常取得時刻を診断可能にする。
 
 ## 5. 並行処理とライフサイクル
 
@@ -79,6 +80,7 @@ tests/
 
 - pure domain、service、repository、adapter contractの順でテストする。
 - `pytest` 等の採用は既存構成を優先する。
+- 単一テストが消費するデータの違いを確認したいなら `parametrize` を使う。複数テストで共有する準備・後始末が必要なリソース(DB接続、一時ファイル、モックアダプター等)を提供したいなら `fixture` を使う。
 - mockとreal adapterに同一の契約テストを適用する。
 - 時刻、乱数、デバイス、HTTPを注入可能にする。
 - 回帰テストでは戻り値だけでなくDB、副作用、例外、ログを確認する。

@@ -2,6 +2,8 @@
 
 この資料はブラウザー側だけを対象とする。Python、DB、GPIO、サーバー実装には言及しない。まず `references/common/design.md` で言語非依存の画面、状態、API、エラー、セキュリティ、テスト設計を確定し、その契約をブラウザーへ実装する。
 
+本資料はキオスク・オフライン表示・SSE契約など、このプロジェクト特有の制約に特化している。CSS・JavaScriptの一般的なイディオム(Flexbox/Grid選択、非同期処理パターン等)は `css.md`・`javascript.md` を併用する。
+
 ## 1. 適用条件
 
 - HTML、CSS、JavaScriptをフレームワークなしで実装する

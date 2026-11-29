@@ -1,6 +1,6 @@
 ---
 name: 0-spec-driven-development
-description: docs、決定事項、既存コード、ログ、テストを根拠として、仕様決定から設計、実装、デバッグ、検証、文書同期までを一貫して行う仕様駆動開発スキル。新規開発、既存改修、不具合修正、移行、コード監査で、文書間の矛盾を解消し、変更範囲を守り、可読性・責務分離・追跡可能なログとエラー処理を備えたコードを作る場合に使用する。
+description: docs、決定事項、既存コード、ログ、テストを根拠として、仕様決定から設計、実装、デバッグ、検証、文書同期までを一貫して行う仕様駆動開発スキル。新規開発、既存改修、不具合修正、移行、コード監査、リファクタリング、コードレビュー、デバッグで、文書間の矛盾を解消し、変更範囲を守り、可読性・責務分離・追跡可能なログとエラー処理を備えたコードを作る場合に使用する。対応技術はPython、React/TypeScript、Vue、素のHTML/CSS/JavaScriptで、Webデザイン・アクセシビリティの判断も含む。
 ---
 
 # 仕様駆動開発
@@ -62,6 +62,8 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 未決事項には判断内容、影響、責任者、期限または阻害条件を付ける。
 - 判断が確定したら decision log に理由、採用案、却下案、影響文書を残す。
 
+この内容でユーザーに確認を取り、承認を得てから次の工程に進む。
+
 ### 4. 変更契約を作る
 
 実装前に次を短く示す。
@@ -71,6 +73,8 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 維持するインターフェース・状態遷移・データ形式
 - 明示的な対象外
 - 想定リスク、ロールバック方法、テスト証拠
+
+この内容でユーザーに確認を取り、承認を得てから次の工程に進む。
 
 ### 5. 環境と責務境界を確定する
 
@@ -92,6 +96,7 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 早期return、境界での入力検証、型、値オブジェクトを適切に使う。
 - `any`、catch-all、グローバル可変状態、暗黙のフォールバック、マジック値を安易に増やさない。
 - import、設定、エントリーポイントを含む実行可能な完全ファイルを作る。未定義記号や疑似コードを本番経路へ残さない。
+- リファクタリングが必要な場合は `references/common/refactoring-rules.md` の手順に従い、機能変更と分離する。
 
 ### 7. エラーを追跡可能にする
 
@@ -105,6 +110,8 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 正常ポーリングをINFOで連打しない。状態変化、異常、復旧、要約を記録する。
 
 ### 8. 不具合を証拠駆動で修正する
+
+`references/common/debugging-rules.md` を読む。
 
 - 症状、期待結果、再現手順、環境、頻度、初回発生時点を記録する。
 - ログ、例外チェーン、終了コード、再現結果を優先証拠とする。
@@ -134,6 +141,8 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 用語、画面遷移、API、DB、設定一覧、実行手順、テスト件数の重複記述を点検する。
 - 古い記述は削除、改訂、履歴として残置のいずれかを明示する。
 - `scripts/check_docs.py <root> --output <path>` で重複ID、未解決マーカー、文書参照の基本検査を行う。
+
+完了報告の前に `references/common/code-review-rules.md` の4観点(正確性・可読性・範囲・重複)で自己点検する。
 
 ### 11. Git管理を確認する
 
@@ -173,6 +182,13 @@ description: docs、決定事項、既存コード、ログ、テストを根拠
 - 仕様・決定管理: `references/common/specification-and-decisions.md`
 - 可読性・責務分離: `references/common/readable-code.md`
 - ログ・エラー追跡: `references/common/error-tracing-and-logging.md`
+- リファクタリング手順: `references/common/refactoring-rules.md`
+- コードレビュー観点: `references/common/code-review-rules.md`
+- デバッグ規則: `references/common/debugging-rules.md`
+- Web設計・アクセシビリティ: `references/common/web-design-and-accessibility.md`
 - Python/Raspberry Pi: `references/languages/python.md`
 - Python + プレーンHTML/CSS/JavaScript: `references/languages/plain-html-css-javascript.md`
 - React/TypeScript: `references/languages/react-typescript.md`
+- Vue: `references/languages/vue.md`
+- CSS: `references/languages/css.md`
+- JavaScript: `references/languages/javascript.md`

@@ -1,0 +1,163 @@
+# assets テンプレート集(統合)
+
+===== ファイル: assets/change-contract-template.md =====
+
+# 変更契約
+
+- 対応ID:
+- 変更する動作:
+- 変更候補ファイル:
+- 維持する契約・動作:
+- 対象外:
+- リスク:
+- ロールバック:
+- 検証計画:
+
+
+===== ファイル: assets/completion-report-template.md =====
+
+# 完了報告書
+
+## 結果
+## 確定した仕様判断
+## 変更ファイルと理由
+## 使用環境
+## 実行コマンド・終了コード・結果
+## 要求の追跡可能性
+## 維持した動作と互換性
+## 可読性と責務分離
+## ログ・エラー処理
+## 機密情報の確認
+## 残存リスク
+## 未実施または阻害された検証
+## 実行・配備・ロールバック手順
+
+
+===== ファイル: assets/decision-log-template.md =====
+
+# 決定記録
+
+## DEC-001: タイトル
+
+- 状態: 提案 / 承認 / 却下 / 廃止
+- 日付:
+- 判断者:
+- 背景:
+- 採用案:
+- 理由:
+- 却下案:
+- 影響する要求・設計・実装・テスト:
+- 互換性・移行・ロールバック:
+
+
+===== ファイル: assets/specification-template.md =====
+
+# ソフトウェア仕様書
+
+## 文書管理
+- 状態: 草案
+- バージョン:
+- 最終更新日:
+- 承認者:
+
+## 1. 目的
+
+## 2. 対象範囲
+
+### 対象
+
+### 対象外
+
+## 3. 利用者と運用シナリオ
+
+## 4. 確定要求
+
+| ID | 要求 | 出典 | 優先度 |
+|---|---|---|---|
+
+## 5. 現行動作と必要な変更差分
+
+## 6. UI、API、状態遷移
+
+## 7. データと外部インターフェース
+
+## 8. 設定とエラー時の動作
+
+## 9. 非機能要求
+
+## 10. 対象環境
+
+## 11. 受け入れ条件
+
+| テストID | 要求ID | 前提 | 操作 | 期待結果 |
+|---|---|---|---|---|
+
+## 12. 仮定
+
+| ID | 仮定 | 影響 | 確認方法 |
+|---|---|---|---|
+
+## 13. 未決事項
+
+| ID | 必要な判断 | 影響 | 判断責任者 |
+|---|---|---|---|
+
+## 14. アーキテクチャと責務境界
+
+## 15. ログ・監視・障害解析要件
+
+## 16. セキュリティと秘密情報管理
+
+
+===== ファイル: assets/traceability-matrix-template.md =====
+
+# 追跡可能性マトリクス
+
+| 要求・決定ID | 出典 | 受け入れ条件 | 実装ファイル | テストID・コマンド | 状態 | 証拠・阻害要因 |
+|---|---|---|---|---|---|---|
+
+
+===== ファイル: assets/environment-template.yaml =====
+
+schema_version: 1
+status: draft
+hardware:
+  model: null
+  architecture: null
+operating_system:
+  name: null
+  version: null
+runtime:
+  python: null
+  node: null
+  package_manager: null
+application:
+  framework: null
+  build_tool: null
+dependencies:
+  system_packages: []
+  manifests: []
+development:
+  os: null
+  mode: null
+production:
+  os: null
+  service_manager: null
+  display_mode: null
+interfaces:
+  network: []
+  hardware: []
+configuration:
+  environment_variables: []
+  files: []
+constraints: []
+verification_levels:
+  static_checks: not_run
+  automated_tests: not_run
+  development_mock: not_run
+  target_device: not_run
+  peripherals: not_run
+  production: not_run
+assumptions: []
+
+
